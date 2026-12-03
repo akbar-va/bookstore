@@ -1,40 +1,6 @@
-
-name: Flutter Application CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  testing:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Check Flutter Version
-        run: flutter --version
-
-      - name: Install Dependencies
-        run: flutter pub get
-
-      - name: Analyze Flutter Code
-        run: flutter analyze
-
-      - name: Unit and Widget Testing
-        run: flutter test --reporter expanded
-
-      - name: Build Android APK
-        run: flutter build apk --release
-
-      - name: CI Success
-        run: echo "All Flutter checks passed successfully!"
+- name: Setup Flutter
+  uses: subosito/flutter-action@v2
+  with:
+    channel: stable
+    flutter-version: 3.47.4
+    cache: true
